@@ -2,19 +2,17 @@
 
 灰阶为底，一抹陶土色。移植自 [Clay 设计规范][design] 的 [Pi](https://pi.dev/) 主题：暗色 `clay` 与亮色 `clay-light`。只有两份主题 JSON，无扩展、无运行时依赖。
 
-## 试用与安装
+[![同一段 Pi 会话的主题对比：左侧为暗色 clay，右侧为亮色 clay-light](assets/clay-preview.png)](assets/clay-preview.png)
 
-在本项目根目录运行。已在 **Pi 1.8.0** 验证；建议使用真彩色终端。
+## 安装
+
+直接从 GitHub 安装（无需手动克隆或登录 GitHub）。已在 **Pi 1.8.0** 验证；建议使用真彩色终端。
 
 ```sh
-# 临时加载，不修改已保存的主题设置（按终端明暗自动选择）
-pi --theme ./themes --use-theme clay-light/clay
-
-# 安装到 Pi 的用户配置（记录本地路径，不复制文件）
-pi install .
+pi install git:github.com/VOD-Studio/clay.pi
 ```
 
-安装后，在 Pi 中打开 `/settings` → **Theme**，选择 `clay`、`clay-light`，或将自动模式的 Light 设为 `clay-light`、Dark 设为 `clay`。也可以在 Pi 的 `settings.json` 中合并这一项（自动模式格式是**亮色/暗色**）：
+如果 Pi 已在运行，先执行 `/reload`。在 `/settings` → **Theme** 中选择 `clay` 或 `clay-light`。想随终端明暗切换，可以在自动模式中将 Light 设为 `clay-light`、Dark 设为 `clay`，或在 Pi 的 `settings.json` 中加入这一项（顺序为**亮色/暗色**）：
 
 ```json
 {
@@ -22,7 +20,15 @@ pi install .
 }
 ```
 
-不想依赖本地仓库路径时，也可直接将 [`themes/clay.json`](themes/clay.json) 和 [`themes/clay-light.json`](themes/clay-light.json) 复制到 `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/themes/`。两种安装方法选一种，以免 Pi 报告同名主题；已经在运行的 Pi 可用 `/reload` 发现新主题。
+### 本地试用
+
+如果已克隆仓库但还没安装主题，可在仓库根目录临时试用，不改动已保存的主题设置：
+
+```sh
+pi --theme ./themes --use-theme clay-light/clay
+```
+
+也可运行 `pi install .` 从本地安装（Pi 记录路径，不复制文件），或将 [`themes/clay.json`](themes/clay.json) 和 [`themes/clay-light.json`](themes/clay-light.json) 复制到 `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/themes/`。GitHub 安装、本地安装和手动复制三选一，以免加载同名主题。
 
 ## 配色
 
