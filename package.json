@@ -1,0 +1,9 @@
+{
+  "name": "clay-pi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Clay dark and light themes for the Pi coding agent",
+  "pi": {
+    "themes": ["./themes/clay.json", "./themes/clay-light.json"]
+  }
+}
