@@ -32,5 +32,11 @@ pi install .
 - Pi 只提供一个函数色槽 `syntaxFunction`，统一使用默认 `restrained` 模式的函数调用色 `muted`，不把所有函数名染成陶土色。注释斜体、标题加粗等样式由 Pi 渲染器决定，不由主题 JSON 设置。
 - 终端画布和绘制时未着色的文字仍使用终端默认颜色。建议暗色终端使用底色 `#121212`、前景 `#cccccc`，亮色使用底色 `#f6f6f6`、前景 `#333333`。主题为消息、工具块、选区和 HTML 导出设实色表面，但不修改终端背景、光标或 ANSI 调色板。
 
+## 验证
+
+运行 `npm test`（无需安装依赖）检查明暗映射、调色板引用、状态区分和对比度。若终端配色与建议底色不同，实际对比度也会不同。
+
+要导出带当前 Clay 配色的 HTML，请先在会话中启用主题，再输入 `/export 路径.html`。Pi 1.8.0 的独立 `pi --export` 命令不使用当前交互主题。
+
 [design]: https://github.com/DefectingCat/clay.nvim/blob/master/design/clay-design-system.md
 [palette]: https://github.com/DefectingCat/clay.nvim/blob/master/lua/clay/palette.lua
